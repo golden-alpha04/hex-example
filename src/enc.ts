@@ -23,9 +23,9 @@ async function processLineByLine() {
     // Each line in input.txt will be successively available here as `line`.
     const enc = dataFormatter.encrypt(line);
     const dec = dataFormatter.decrypt(enc);
-    console.log(
-      `[Info] ${i}  ${line == dec} <---> '${enc}' , '${line}',  '${dec}'`
-    );
+    // console.log(
+    //   `[Info] ${i}  ${line == dec} <---> '${enc}' , '${line}',  '${dec}'`
+    // );
     writeStream.write(enc);
     writeStream.write('\n')
   }

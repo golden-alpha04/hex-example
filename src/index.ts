@@ -1,11 +1,11 @@
 import fs, { createReadStream } from "fs";
-import { tryout, ba2string } from "./lib";
+import { dataFormatter } from "./lib";
 import { createInterface } from "readline";
 
 const fileUrl = "./data/test.dt";
 
 async function processLineByLine() {
-  const fileStream = createReadStream(fileUrl);
+  const fileStream = createReadStream(fileUrl, 'ascii');
 
   const rl = createInterface({
     input: fileStream,
@@ -13,10 +13,13 @@ async function processLineByLine() {
   });
   // Note: we use the crlfDelay option to recognize all instances of CR LF
   // ('\r\n') in input.txt as a single line break.
-
+  let i = 0;
   for await (const line of rl) {
+    i ++;
     // Each line in input.txt will be successively available here as `line`.
-    console.log(`Line from file: ${ba2string(tryout(line))}`);
+    const enc = dataFormatter.encrypt(line);
+    const dec = dataFormatter.decrypt(enc);
+    console.log(`[Info] ${i}  ${line == dec} <---> '${enc}' , '${line}',  '${dec}'`);
   }
 }
 
@@ -24,9 +27,3 @@ processLineByLine().then(() => {
   console.log("[Info] Exit!");
 });
 
-// const data = fs.readFileSync('./data/test.dt', 'utf8');
-// fs.read
-// console.log('[Read file]', data);
-
-// const ba = tryout(data);
-// console.log('[BA]', ba);

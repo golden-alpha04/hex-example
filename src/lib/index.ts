@@ -22,10 +22,12 @@ export class DataFormatter {
   };
 
   encrypt = (val: string): string => {
+    if (!val) return '';
     return this.array2string(this.string2array(val));
   };
 
   decrypt = (val: string) => {
+    if (!val) return '';
     // const arr = Array.from(Buffer.from(val, "ascii"));
     const arr = val.split(',').map(it => parseInt(it, 16));
     for (let i = 0; i < arr.length; i++) {
